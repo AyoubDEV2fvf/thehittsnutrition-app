@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/logo/the hitts nutrition logo.svg">
+  <link rel="apple-touch-icon" href="assets/logo/the hitts nutrition logo.svg">
+  <title>The Hitts Nutrition | Menu</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .menu-container {
+      padding: 40px 6%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* Category Layout with Compact Photo Sidebars */
+    .menu-category {
+      margin-bottom: 40px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 30px;
+      border: 2px solid #e8ede9;
+      box-shadow: 0 8px 24px rgba(31, 74, 44, 0.04);
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .menu-category.shakes { border-top: 8px solid #f4a261; }
+    .menu-category.smoothies { border-top: 8px solid #e76f51; }
+    .menu-category.teas { border-top: 8px solid #2a9d8f; }
+
+    .menu-main-content {
+      width: 100%;
+    }
+
+    /* Side Featured Image Container */
+    .category-photo-side {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      max-height: 380px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .category-photo-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-category:hover .category-photo-side img {
+      transform: scale(1.03);
+    }
+
+    .menu-category-header {
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0f0eb;
+    }
+
+    .menu-category-header h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .nutrition-pill {
+      display: inline-block;
+      background: #fdf8f0;
+      border: 1px solid #f3d5a3;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-top: 4px;
+    }
+
+    .nutrition-pill.green-pill {
+      background: #f0f9f1;
+      border-color: #b3e2b7;
+      color: var(--green);
+    }
+
+    /* Scrollable Grid Layout to Keep Page Short */
+    .compact-scroll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      list-style: none;
+      padding: 0 4px 6px 0;
+      margin: 0;
+      max-height: 300px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d1d5db transparent;
+    }
+
+    .compact-scroll-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .compact-scroll-grid::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 10px;
+    }
+
+    /* Soft Glow Cards without Metal/Shine Effect */
+    .color-item, .tea-item {
+      border-radius: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: default;
+    }
+
+    .color-item:hover, .tea-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px var(--glow-color);
+    }
+
+    .color-item {
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Detailed Tea Grid Layout */
+    .tea-scroll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      list-style: none;
+      padding: 0 4px 6px 0;
+      margin: 0;
+      max-height: 320px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d1d5db transparent;
+    }
+
+    .tea-scroll-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .tea-scroll-grid::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 10px;
+    }
+
+    .tea-item {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tea-item .tea-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .tea-item .tea-flavors {
+      font-size: 12px;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    /* Color Palettes & Soft Glows */
+    .bg-pink {
+      background-color: #fde8e8;
+      color: #9b2226;
+      --glow-color: rgba(230, 57, 70, 0.25);
+    }
+    .bg-pink .dot { background-color: #e63946; }
+
+    .bg-yellow {
+      background-color: #fff3bf;
+      color: #854d0e;
+      --glow-color: rgba(234, 179, 8, 0.3);
+    }
+    .bg-yellow .dot { background-color: #eab308; }
+
+    .bg-mint {
+      background-color: #e8f5e9;
+      color: #1b4332;
+      --glow-color: rgba(45, 106, 79, 0.25);
+    }
+    .bg-mint .dot { background-color: #2d6a4f; }
+
+    .bg-peach {
+      background-color: #ffe8d6;
+      color: #9a3412;
+      --glow-color: rgba(249, 115, 22, 0.25);
+    }
+    .bg-peach .dot { background-color: #f97316; }
+
+    .bg-purple {
+      background-color: #f3e8ff;
+      color: #6b21a8;
+      --glow-color: rgba(168, 85, 247, 0.25);
+    }
+    .bg-purple .dot { background-color: #a855f7; }
+
+    .bg-blue {
+      background-color: #e0f2fe;
+      color: #075985;
+      --glow-color: rgba(2, 132, 199, 0.25);
+    }
+    .bg-blue .dot { background-color: #0284c7; }
+
+    /* Compact Upgrade Banner */
+    .volcano-pop {
+      background: linear-gradient(135deg, #ff7e5f, #feb47b);
+      color: white;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin: 25px 0 40px;
+      box-shadow: 0 8px 20px rgba(255, 126, 95, 0.2);
+    }
+
+    .volcano-pop h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      margin: 0 0 4px;
+    }
+
+    .volcano-pop p {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    @media (max-width: 850px) {
+      .menu-category {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .category-photo-side {
+        height: 180px;
+        min-height: auto;
+      }
+
+      .compact-scroll-grid, .tea-scroll-grid {
+        max-height: 260px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="holo-overlay"></div>
+  <header class="site-header">
+    <a class="logo" href="index.html"><img src="assets/logo/the hitts nutrition.svg" alt="logo-up" class="header-logo"></a>
+    <a class="nav-btn" href="tel:+18632735064">☎︎ Call Us</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+    <nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a class="active nav-btn-menu" href="menu.html">Menu</a>
+  <a href="contact.html">Contact</a>
+</nav>
+  </header>
+
+  <main>
+    <section class="page-hero compact">
+      <p class="eyebrow">EXPLORE OUR FLAVORS</p>
+      <h1>Full <em>Menu.</em></h1>
+      <p>Discover our wide variety of protein shakes, smoothies, and energizing loaded teas.</p>
+    </section>
+
+    <div class="menu-container">
+
+      <!-- MEAL REPLACEMENT SHAKES -->
+      <section class="menu-category shakes">
+        <div class="menu-main-content">
+          <div class="menu-category-header">
+            <p class="eyebrow">PROTEIN SHAKES</p>
+            <h2>Meal Replacement Shakes</h2>
+            <span class="nutrition-pill">⚡ 250–270 Cal · 24g Protein · 10g Fructose Sugar · 15g Net Carbs</span>
+          </div>
+          <ul class="compact-scroll-grid">
+            <li class="color-item bg-peach"><span class="dot"></span>Apple Pie</li>
+            <li class="color-item bg-yellow"><span class="dot"></span>Banana Caramel</li>
+            <li class="color-item bg-purple"><span class="dot"></span>Blueberry Cheesecake</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Brownie Batter</li>
+            <li class="color-item bg-yellow"><span class="dot"></span>Butterfinger</li>
+            <li class="color-item bg-peach"><span class="dot"></span>Butter Pecan</li>
+            <li class="color-item bg-yellow"><span class="dot"></span>ButterScotch</li>
+            <li class="color-item bg-mint"><span class="dot"></span>Cake Batter</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Chocolate Elvis</li>
+            <li class="color-item bg-peach"><span class="dot"></span>Cinnamon Roll</li>
+            <li class="color-item bg-yellow"><span class="dot"></span>Cinnamon Toast Crunch</li>
+            <li class="color-item bg-mint"><span class="dot"></span>Cookies & Cream</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Dutch Chocolate</li>
+            <li class="color-item bg-yellow"><span class="dot"></span>French Vanilla</li>
+            <li class="color-item bg-peach"><span class="dot"></span>French Vanilla Cappuccino</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Fudgesicle</li>
+            <li class="color-item bg-purple"><span class="dot"></span>German Chocolate Cake</li>
+            <li class="color-item bg-mint"><span class="dot"></span>Key Lime Pie</li>
+            <li class="color-item bg-purple"><span class="dot"></span>Lemon Blueberry</li>
+            <li class="color-item bg-yellow"><span class="dot"></span>Lemon Ice Box</li>
+            <li class="color-item bg-mint"><span class="dot"></span>Mint Chocolate Chip</li>
+            <li class="color-item bg-peach"><span class="dot"></span>No Bake Cookie</li>
+            <li class="color-item bg-yellow"><span class="dot"></span>Nutter Butter</li>
+            <li class="color-item bg-peach"><span class="dot"></span>Oatmeal Cookie</li>
+            <li class="color-item bg-peach"><span class="dot"></span>Orange Cream</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Peanut Butter Cup</li>
+            <li class="color-item bg-mint"><span class="dot"></span>Pina Colada</li>
+            <li class="color-item bg-yellow"><span class="dot"></span>Pralines & Cream</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Raspberry Cheesecake</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Reeses</li>
+            <li class="color-item bg-yellow"><span class="dot"></span>Salted Caramel</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Snickers</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Strawberry Banana</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Strawberry Cheesecake</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Strawberry Lemonade</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Tootsie Roll</li>
+            <li class="color-item bg-yellow"><span class="dot"></span>Vanilla Elvis</li>
+            <li class="color-item bg-purple"><span class="dot"></span>Very Berry Day</li>
+            <li class="color-item bg-mint"><span class="dot"></span>Wedding Cake</li>
+            <li class="color-item bg-peach"><span class="dot"></span>White Chocolate Reeses</li>
+            <li class="color-item bg-pink"><span class="dot"></span>White Chocolate Snickers</li>
+          </ul>
+        </div>
+        <div class="category-photo-side">
+          <img src="assets/img/red.jpg" alt="Delicious Protein Shake">
+        </div>
+      </section>
+
+      <!-- PROTEIN SMOOTHIES -->
+      <section class="menu-category smoothies">
+        <div class="menu-main-content">
+          <div class="menu-category-header">
+            <p class="eyebrow">REAL FRUIT</p>
+            <h2>Protein Smoothies</h2>
+            <span class="nutrition-pill green-pill">🌱 Made with Real Fruit · No Sugar Added</span>
+          </div>
+          <ul class="compact-scroll-grid" style="max-height: auto; overflow: visible;">
+            <li class="color-item bg-purple"><span class="dot"></span>Blueberry Strawberry</li>
+            <li class="color-item bg-peach"><span class="dot"></span>Mango Peach</li>
+            <li class="color-item bg-pink"><span class="dot"></span>Mixed Berry Pineapple</li>
+          </ul>
+        </div>
+        <div class="category-photo-side">
+          <img src="assets/img/yallow.jpg" alt="Fresh Fruit Smoothie">
+        </div>
+      </section>
+
+      <!-- UPGRADE BANNER -->
+      <div class="volcano-pop">
+        <h3>🌋 Boost Your Energy!</h3>
+        <p>Make Any Shake or Smoothie a Volcano With a LIFTOFF!!!</p>
+      </div>
+
+      <!-- LOADED TEAS -->
+      <section class="menu-category teas">
+        <div class="menu-main-content">
+          <div class="menu-category-header">
+            <p class="eyebrow">ENERGY & FOCUS</p>
+            <h2>Loaded Teas Menu</h2>
+          </div>
+          <ul class="tea-scroll-grid">
+            <li class="tea-item bg-pink"><span class="tea-name">Aviator</span><span class="tea-flavors">Watermelon, Pineapple, Pina Colada</span></li>
+            <li class="tea-item bg-blue"><span class="tea-name">Beach Bum</span><span class="tea-flavors">Orange, Blue Blast</span></li>
+            <li class="tea-item bg-purple"><span class="tea-name">Black Panther</span><span class="tea-flavors">Blue Raspberry, Blue Blast, Grape</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">Black Widow</span><span class="tea-flavors">Raspberry, Strawberry, Grape, Peach</span></li>
+            <li class="tea-item bg-blue"><span class="tea-name">Blue Hawaiian</span><span class="tea-flavors">Blue Blast, Pineapple</span></li>
+            <li class="tea-item bg-blue"><span class="tea-name">Blue Lagoon</span><span class="tea-flavors">Blue Blast, Coconut</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">Booster</span><span class="tea-flavors">Raspberry, Coconut</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">Bulldawg</span><span class="tea-flavors">Rainbow Candy, Cherry</span></li>
+            <li class="tea-item bg-blue"><span class="tea-name">Captain America</span><span class="tea-flavors">Strawberry, Blue Blast</span></li>
+            <li class="tea-item bg-mint"><span class="tea-name">Dragons</span><span class="tea-flavors">Green Apple, Grape</span></li>
+            <li class="tea-item bg-yellow"><span class="tea-name">Floridian</span><span class="tea-flavors">Pineapple, Strawberry</span></li>
+            <li class="tea-item bg-blue"><span class="tea-name">Fun Dip</span><span class="tea-flavors">Blue Blast, Blue Raspberry, Green Apple</span></li>
+            <li class="tea-item bg-blue"><span class="tea-name">Gator</span><span class="tea-flavors">Blue Blast, Orange Pineapple</span></li>
+            <li class="tea-item bg-peach"><span class="tea-name">Gryffindor</span><span class="tea-flavors">Strawberry, Mango, Pineapple</span></li>
+            <li class="tea-item bg-yellow"><span class="tea-name">Hufflepuff</span><span class="tea-flavors">White Grape, Pineapple</span></li>
+            <li class="tea-item bg-purple"><span class="tea-name">Hulk</span><span class="tea-flavors">Raspberry, Grape</span></li>
+            <li class="tea-item bg-peach"><span class="tea-name">Hurricane</span><span class="tea-flavors">Orange, Green Apple</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">IronMan</span><span class="tea-flavors">Lemonade, Strawberry</span></li>
+            <li class="tea-item bg-peach"><span class="tea-name">Key West</span><span class="tea-flavors">Peach, Pineapple, Watermelon</span></li>
+            <li class="tea-item bg-yellow"><span class="tea-name">Longhorn</span><span class="tea-flavors">Pineapple, Orange, Coconut</span></li>
+            <li class="tea-item bg-peach"><span class="tea-name">Mango Tango</span><span class="tea-flavors">Mango</span></li>
+            <li class="tea-item bg-blue"><span class="tea-name">Mermaid</span><span class="tea-flavors">Rainbow Candy, Blue Blast</span></li>
+            <li class="tea-item bg-purple"><span class="tea-name">Nerds</span><span class="tea-flavors">White Grape, Rainbow Candy</span></li>
+            <li class="tea-item bg-peach"><span class="tea-name">Orange Peel</span><span class="tea-flavors">Mango, Peach</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">Peach Ring</span><span class="tea-flavors">Cherry, Limeade, Peach</span></li>
+            <li class="tea-item bg-yellow"><span class="tea-name">Pina Colada</span><span class="tea-flavors">Pina Colada</span></li>
+            <li class="tea-item bg-blue"><span class="tea-name">Ravenclaw</span><span class="tea-flavors">Blue Blast, Pineapple</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">Red Devil</span><span class="tea-flavors">Watermelon, Cherry</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">Scarlet Witch</span><span class="tea-flavors">Strawberry, Peach</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">Seminole</span><span class="tea-flavors">Cherry, Pineapple</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">Skittles</span><span class="tea-flavors">Cherry, Limeade, Grape</span></li>
+            <li class="tea-item bg-blue"><span class="tea-name">Slytherin</span><span class="tea-flavors">Blue Raspberry, Blue Blast, Coconut</span></li>
+            <li class="tea-item bg-peach"><span class="tea-name">Southern Paradise</span><span class="tea-flavors">Peach, Pineapple, Strawberry</span></li>
+            <li class="tea-item bg-peach"><span class="tea-name">Spicy Mango</span><span class="tea-flavors">Mango (Chai)</span></li>
+            <li class="tea-item bg-purple"><span class="tea-name">Spiderman</span><span class="tea-flavors">Grape, Strawberry</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">Thor</span><span class="tea-flavors">White Grape, Cherry</span></li>
+            <li class="tea-item bg-mint"><span class="tea-name">Warhead</span><span class="tea-flavors">Limeade</span></li>
+            <li class="tea-item bg-pink"><span class="tea-name">Watermelon Blowpop</span><span class="tea-flavors">Watermelon, Green Apple</span></li>
+          </ul>
+        </div>
+        <div class="category-photo-side">
+          <img src="assets/img/tea.jpg" alt="Refreshing Energy Loaded Tea">
+        </div>
+      </section>
+
+    </div>
+
+    <section class="cta-banner">
+  <h2>Have Questions or<br>Ready to Visit?</h2>
+  <p>Give us a call or stop by our location in Lake Placid!</p>
+  <div class="cta-buttons">
+    <a href="tel:+18632735064" class="btn-primary">☎ Call Us Now</a>
+    <a href="contact.html" class="btn-outline">View Hours & Location</a>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div><a class="logo" href="index.html"><img src="assets/logo/the hitts nutrition (White).svg" alt="logo" class="footer-logo"></a>
+      <p>Delicious meal replacement shakes, refreshing smoothies, and energizing teas in Lake Placid, Florida.</p>
+    </div>
+    <div>
+  <h4>Explore</h4>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="menu.html">Menu</a>
+  <a href="contact.html">Contact</a>
+</div>
+    <div>
+      <h4>Contact</h4><a href="https://maps.app.goo.gl/mTYE63mQAhuwLSK58">119 E Park St, Lake Placid, FL 33852, United States</a><a href="tel:+18632735064">+1 863 273-5064</a>
+    </div>
+  </footer>
+  <div class="copyright">© 2026 The Hitts Nutrition. All rights reserved. Made with ❤️ in Lake Placid, Florida.</div>
+  <script src="script.js"></script>
+</body>
+
+</html>
